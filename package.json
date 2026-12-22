@@ -1,0 +1,1 @@
+{"dependencies":{"three":"^0.187.0"},"description":"Realistic horror environment animation showcase in Three.js — not a game, a cinematic scene pushed for mobile.","devDependencies":{"vite":"^8.0.0"},"name":"three-js-showcase","private":true,"scripts":{"build":"vite build","dev":"vite --host","preview":"vite preview --host"},"type":"module","version":"0.1.0"}

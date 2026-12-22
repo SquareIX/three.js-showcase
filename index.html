@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>three.js showcase — horror environment</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#05070a;font-family:ui-monospace,Menlo,Consolas,monospace;color:#cfd8dc}
+  #app{position:fixed;inset:0}
+  canvas{display:block}
+  .hud{position:fixed;z-index:10;pointer-events:none}
+  #title{top:calc(env(safe-area-inset-top) + 10px);left:12px}
+  #title h1{font-size:15px;margin:0;letter-spacing:.14em;font-weight:600;color:#eceff1;text-shadow:0 1px 8px #000}
+  #title p{font-size:11px;margin:3px 0 0;opacity:.75}
+  #stats{top:calc(env(safe-area-inset-top) + 10px);right:12px;text-align:right;font-size:11px;line-height:1.5;text-shadow:0 1px 6px #000}
+  #graph{display:block;margin-left:auto;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);border-radius:4px}
+  #bar{left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 10px);display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:0 10px;pointer-events:none}
+  .group{display:flex;gap:4px;background:rgba(8,12,16,.55);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:4px;backdrop-filter:blur(6px)}
+  button{pointer-events:auto;appearance:none;border:0;border-radius:999px;padding:8px 12px;font:inherit;font-size:11px;letter-spacing:.06em;color:#b0bec5;background:transparent;cursor:pointer;min-height:36px}
+  button.active{background:#eceff1;color:#10151a;font-weight:700}
+  button:active{transform:scale(.97)}
+  @media (max-width:560px){#stats{top:calc(env(safe-area-inset-top) + 52px)} #title p{max-width:62vw}}
+  #hint{bottom:calc(env(safe-area-inset-bottom) + 58px);left:0;right:0;text-align:center;font-size:11px;opacity:.65;text-shadow:0 1px 6px #000}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="hud" id="title"><h1>THREE.JS SHOWCASE</h1><p>horror environment · animation, not a game</p></div>
+<div class="hud" id="stats"><div id="statline">— fps</div><canvas id="graph" width="120" height="34"></canvas></div>
+<div class="hud" id="hint">drag to orbit · pinch / scroll to zoom</div>
+<div class="hud" id="bar">
+  <div class="group" id="shots">
+    <button data-shot="tour" class="active">TOUR</button>
+    <button data-shot="wide">WIDE</button>
+    <button data-shot="porch">PORCH</button>
+    <button data-shot="grave">GRAVE</button>
+    <button data-shot="low">LOW</button>
+  </div>
+  <div class="group" id="quality">
+    <button data-q="low">LOW</button>
+    <button data-q="med">MED</button>
+    <button data-q="high" class="active">HIGH</button>
+    <button data-q="ultra">ULTRA</button>
+    <button data-q="auto">AUTO</button>
+  </div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
